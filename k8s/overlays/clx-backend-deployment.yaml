@@ -130,6 +130,28 @@ spec:
                                     key: SPRING_DATASOURCE_PASSWORD,
                                     optional: true,
                                 }
+                      # 보고서 완료 메일(SMTP). enabled 면 REPORT_MAIL_FROM·FRONTEND_URL 이 올바르지 않을 때 시작을 거절한다.
+                      # 그래서 clx-report-mail Secret 은 optional 아님: 없으면 어차피 뜨지 않으니 CreateContainerConfigError 로 바로 드러낸다.
+                      # 수신자: REPORT_MAIL_TO 를 두지 않으므로 운영 DB 의 report_mail_team·report_mail_equipment_team 매핑이 필요하다(없으면 완료 요청이 422).
+                      - { name: REPORT_MAIL_ENABLED, value: "true" }
+                      - { name: SMTP_HOST, value: smtp.naver.com }
+                      - { name: SMTP_PORT, value: "587" }
+                      - { name: SMTP_AUTH, value: "true" }
+                      - { name: SMTP_STARTTLS, value: "true" }
+                      - name: SMTP_USERNAME
+                        valueFrom:
+                            secretKeyRef: { name: clx-report-mail, key: username }
+                      - name: SMTP_PASSWORD
+                        valueFrom:
+                            secretKeyRef: { name: clx-report-mail, key: password }
+                      - name: REPORT_MAIL_FROM # 발신 주소 = SMTP 계정. 운영 주소를 저장소에 쓰지 않으려고 같은 Secret 키를 읽는다
+                        valueFrom:
+                            secretKeyRef: { name: clx-report-mail, key: username }
+                      - { name: REPORT_MAIL_FRONTEND_URL, value: "https://u4-2.skala-us.com" } # clx-web Ingress host(TLS). 백엔드가 끝 / 를 떼고 /reports/... 를 붙인다
+                      - { name: REPORT_MAIL_MAX_RETRIES, value: "3" }
+                      - { name: REPORT_MAIL_RETRY_SECONDS, value: "60" }
+                      - { name: REPORT_MAIL_LEASE_SECONDS, value: "180" }
+                      - { name: REPORT_MAIL_POLL_MS, value: "5000" }
                   resources: # u4-2 team-quota(limits cpu 4, memory 16Gi)를 다른 서비스와 나눠 쓴다. Recreate 라 교체 중 겹치지 않는다
                       requests: { cpu: 300m, memory: 1536Mi }
                       limits: { cpu: 800m, memory: 3Gi }
