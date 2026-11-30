@@ -21,16 +21,16 @@ resources:
 - clx-redis-service.yaml
 # AE 워커의 설비 중요도 CSV. 이름 해시를 켜 두어 CSV 가 바뀌면 워커가 다시 뜬다.
 configMapGenerator:
-- name: clx-ae-criticality
-  files:
+- files:
   - criticality.csv=criticality_draft.csv
+  name: clx-ae-criticality
 images:
 - name: harbor.uru42.space/uru42/clx-ai
   newName: harbor.uru42.space/uru42/clx-ai
-  newTag: dev-98-0839c1f4
+  newTag: dev-99-5d3b7841
 - name: harbor.uru42.space/uru42/clx-backend
   newName: harbor.uru42.space/uru42/clx-backend
-  newTag: dev-98-0839c1f4
+  newTag: dev-99-5d3b7841
 - name: harbor.uru42.space/uru42/clx-frontend
   newName: harbor.uru42.space/uru42/clx-frontend
-  newTag: dev-98-0839c1f4
+  newTag: dev-99-5d3b7841
