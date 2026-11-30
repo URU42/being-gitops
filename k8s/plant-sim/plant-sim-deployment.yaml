@@ -55,9 +55,9 @@ spec:
                                     key: cors-origins,
                                     optional: true,
                                 }
-                  resources:
-                      requests: { cpu: 200m, memory: 512Mi }
-                      limits: { cpu: 500m, memory: 1Gi }
+                  resources: # u4-2 team-quota(limits cpu 4, memory 16Gi)를 나눠 쓴다
+                      requests: { cpu: 200m, memory: 1Gi }
+                      limits: { cpu: 500m, memory: 2Gi }
                   startupProbe: # 첫 백필(다섯 공장 하루치) 30분까지 허용
                       httpGet: { path: /health, port: http }
                       periodSeconds: 30

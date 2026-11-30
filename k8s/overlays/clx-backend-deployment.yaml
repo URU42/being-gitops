@@ -98,7 +98,7 @@ spec:
                       - name: SIM_CALC_TOKEN # plant-calc 와 같은 키. optional 아님: 없으면 위 이유로 어차피 뜨지 않는다
                         valueFrom:
                             secretKeyRef: { name: plant-calc, key: calc-token }
-                      - { name: JAVA_TOOL_OPTIONS, value: "-Xms128m -Xmx1024m" } # compose 와 같은 힙. limits.memory 는 힙보다 여유 있게
+                      - { name: JAVA_TOOL_OPTIONS, value: "-Xms128m -Xmx2048m" } # limits.memory(3Gi) 는 힙 2Gi 보다 여유 있게 (메타스페이스·스레드·버퍼 몫)
                       # Alarm Worker: Redis Stream plant-sim:alarms → PostgreSQL(alarm 스키마). consumer 이름은 HOSTNAME(파드 이름)을 자동으로 쓴다
                       - { name: ALARM_WORKER_ENABLED, value: "true" }
                       - { name: REDIS_HOST, value: clx-redis } # plant-sim 과 같은 Redis
@@ -130,9 +130,9 @@ spec:
                                     key: SPRING_DATASOURCE_PASSWORD,
                                     optional: true,
                                 }
-                  resources: # u4-2 team-quota(limits cpu 2)를 다른 서비스와 나눠 쓴다. 롤링 업데이트 여유분까지 남겨 둔다
-                      requests: { cpu: 200m, memory: 768Mi }
-                      limits: { cpu: 700m, memory: 1536Mi }
+                  resources: # u4-2 team-quota(limits cpu 4, memory 16Gi)를 다른 서비스와 나눠 쓴다. Recreate 라 교체 중 겹치지 않는다
+                      requests: { cpu: 300m, memory: 1536Mi }
+                      limits: { cpu: 800m, memory: 3Gi }
                   securityContext:
                       allowPrivilegeEscalation: false
                       readOnlyRootFilesystem: true

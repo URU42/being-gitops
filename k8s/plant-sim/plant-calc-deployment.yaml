@@ -32,9 +32,9 @@ spec:
                       - name: CALC_TOKEN
                         valueFrom:
                             secretKeyRef: { name: plant-calc, key: calc-token }
-                  resources: # u4-2 team-quota(limits cpu 4, memory 8Gi)를 나눠 쓴다. 프로세스당 약 60MB(calc_api.py), 계산은 CPU 작업
+                  resources: # u4-2 team-quota(limits cpu 4, memory 16Gi)를 나눠 쓴다. 프로세스당 약 60MB(calc_api.py), 계산은 CPU 작업
                       requests: { cpu: 50m, memory: 128Mi }
-                      limits: { cpu: 500m, memory: 256Mi }
+                      limits: { cpu: 200m, memory: 512Mi }
                   securityContext: # compose.sim.yaml 의 read_only: true 와 같다
                       allowPrivilegeEscalation: false
                       readOnlyRootFilesystem: true
