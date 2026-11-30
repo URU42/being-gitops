@@ -27,6 +27,13 @@ spec:
                 - name: ae
                   image: harbor.uru42.space/uru42/clx-ai:latest # 태그는 kustomization.yaml 의 clx-ai 를 따른다
                   command: [python, -m, app.ae_runtime, --redis-url, "redis://clx-redis:6379", --raw-stream, "plant-sim:data:rfcc", --models-dir, /app/models/pca-d13e-header, --tag-config, /app/models/pca-d13e-header/tag-config.json, --criticality, /config/criticality.csv, --repeat-promotion]
+                  env:
+                      # 알람 분석은 clx-ai 에 요청하고 OpenAI 호출은 clx-ai 가 한다. OpenAI 키는 AE 에 넣지 않는다
+                      - { name: AE_ALARM_ANALYSIS_ENABLED, value: "true" }
+                      - { name: AI_BASE_URL, value: "http://clx-ai:8000" }
+                      - name: AGENT_INTERNAL_TOKEN
+                        valueFrom:
+                            secretKeyRef: { name: clx-ai, key: agent-internal-token, optional: true }
                   resources: # u4-2 team-quota 를 나눠 쓴다. 다섯 개 합계 limits cpu 500m, memory 1280Mi
                       requests: { cpu: 20m, memory: 96Mi }
                       limits: { cpu: 100m, memory: 256Mi }
@@ -64,6 +71,13 @@ spec:
                 - name: ae
                   image: harbor.uru42.space/uru42/clx-ai:latest # 태그는 kustomization.yaml 의 clx-ai 를 따른다
                   command: [python, -m, app.ae_runtime, --redis-url, "redis://clx-redis:6379", --raw-stream, "plant-sim:data:cdu", --models-dir, /app/models/pca-d13e-header, --tag-config, /app/models/pca-d13e-header/tag-config.json, --criticality, /config/criticality.csv, --repeat-promotion]
+                  env:
+                      # 알람 분석은 clx-ai 에 요청하고 OpenAI 호출은 clx-ai 가 한다. OpenAI 키는 AE 에 넣지 않는다
+                      - { name: AE_ALARM_ANALYSIS_ENABLED, value: "true" }
+                      - { name: AI_BASE_URL, value: "http://clx-ai:8000" }
+                      - name: AGENT_INTERNAL_TOKEN
+                        valueFrom:
+                            secretKeyRef: { name: clx-ai, key: agent-internal-token, optional: true }
                   resources: # u4-2 team-quota 를 나눠 쓴다. 다섯 개 합계 limits cpu 500m, memory 1280Mi
                       requests: { cpu: 20m, memory: 96Mi }
                       limits: { cpu: 100m, memory: 256Mi }
@@ -101,6 +115,13 @@ spec:
                 - name: ae
                   image: harbor.uru42.space/uru42/clx-ai:latest # 태그는 kustomization.yaml 의 clx-ai 를 따른다
                   command: [python, -m, app.ae_runtime, --redis-url, "redis://clx-redis:6379", --raw-stream, "plant-sim:data:hou", --models-dir, /app/models/pca-d13e-header, --tag-config, /app/models/pca-d13e-header/tag-config.json, --criticality, /config/criticality.csv, --repeat-promotion]
+                  env:
+                      # 알람 분석은 clx-ai 에 요청하고 OpenAI 호출은 clx-ai 가 한다. OpenAI 키는 AE 에 넣지 않는다
+                      - { name: AE_ALARM_ANALYSIS_ENABLED, value: "true" }
+                      - { name: AI_BASE_URL, value: "http://clx-ai:8000" }
+                      - name: AGENT_INTERNAL_TOKEN
+                        valueFrom:
+                            secretKeyRef: { name: clx-ai, key: agent-internal-token, optional: true }
                   resources: # u4-2 team-quota 를 나눠 쓴다. 다섯 개 합계 limits cpu 500m, memory 1280Mi
                       requests: { cpu: 20m, memory: 96Mi }
                       limits: { cpu: 100m, memory: 256Mi }
@@ -138,6 +159,13 @@ spec:
                 - name: ae
                   image: harbor.uru42.space/uru42/clx-ai:latest # 태그는 kustomization.yaml 의 clx-ai 를 따른다
                   command: [python, -m, app.ae_runtime, --redis-url, "redis://clx-redis:6379", --raw-stream, "plant-sim:data:rhds", --models-dir, /app/models/pca-d13e-header, --tag-config, /app/models/pca-d13e-header/tag-config.json, --criticality, /config/criticality.csv, --repeat-promotion]
+                  env:
+                      # 알람 분석은 clx-ai 에 요청하고 OpenAI 호출은 clx-ai 가 한다. OpenAI 키는 AE 에 넣지 않는다
+                      - { name: AE_ALARM_ANALYSIS_ENABLED, value: "true" }
+                      - { name: AI_BASE_URL, value: "http://clx-ai:8000" }
+                      - name: AGENT_INTERNAL_TOKEN
+                        valueFrom:
+                            secretKeyRef: { name: clx-ai, key: agent-internal-token, optional: true }
                   resources: # u4-2 team-quota 를 나눠 쓴다. 다섯 개 합계 limits cpu 500m, memory 1280Mi
                       requests: { cpu: 20m, memory: 96Mi }
                       limits: { cpu: 100m, memory: 256Mi }
@@ -175,6 +203,13 @@ spec:
                 - name: ae
                   image: harbor.uru42.space/uru42/clx-ai:latest # 태그는 kustomization.yaml 의 clx-ai 를 따른다
                   command: [python, -m, app.ae_runtime, --redis-url, "redis://clx-redis:6379", --raw-stream, "plant-sim:data:vrds", --models-dir, /app/models/pca-d13e-header, --tag-config, /app/models/pca-d13e-header/tag-config.json, --criticality, /config/criticality.csv, --repeat-promotion]
+                  env:
+                      # 알람 분석은 clx-ai 에 요청하고 OpenAI 호출은 clx-ai 가 한다. OpenAI 키는 AE 에 넣지 않는다
+                      - { name: AE_ALARM_ANALYSIS_ENABLED, value: "true" }
+                      - { name: AI_BASE_URL, value: "http://clx-ai:8000" }
+                      - name: AGENT_INTERNAL_TOKEN
+                        valueFrom:
+                            secretKeyRef: { name: clx-ai, key: agent-internal-token, optional: true }
                   resources: # u4-2 team-quota 를 나눠 쓴다. 다섯 개 합계 limits cpu 500m, memory 1280Mi
                       requests: { cpu: 20m, memory: 96Mi }
                       limits: { cpu: 100m, memory: 256Mi }
