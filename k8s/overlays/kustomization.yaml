@@ -19,6 +19,11 @@ resources:
 - clx-redis-pvc.yaml
 - clx-redis-deployment.yaml
 - clx-redis-service.yaml
+# AE 워커의 설비 중요도 CSV. 이름 해시를 켜 두어 CSV 가 바뀌면 워커가 다시 뜬다.
+configMapGenerator:
+- name: clx-ae-criticality
+  files:
+  - criticality.csv=criticality_draft.csv
 images:
 - name: harbor.uru42.space/uru42/clx-ai
   newName: harbor.uru42.space/uru42/clx-ai
