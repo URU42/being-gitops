@@ -34,9 +34,9 @@ spec:
                       - name: AGENT_INTERNAL_TOKEN
                         valueFrom:
                             secretKeyRef: { name: clx-ai, key: agent-internal-token, optional: true }
-                  resources: # u4-2 team-quota 를 나눠 쓴다. 다섯 개 합계 limits cpu 500m, memory 1280Mi
-                      requests: { cpu: 20m, memory: 96Mi }
-                      limits: { cpu: 100m, memory: 256Mi }
+                  resources: # u4-2 team-quota(limits cpu 4, memory 16Gi)를 나눠 쓴다. 다섯 개 합계 limits cpu 750m, memory 2560Mi
+                      requests: { cpu: 30m, memory: 192Mi }
+                      limits: { cpu: 150m, memory: 512Mi }
                   securityContext:
                       allowPrivilegeEscalation: false
                       readOnlyRootFilesystem: true
@@ -78,9 +78,9 @@ spec:
                       - name: AGENT_INTERNAL_TOKEN
                         valueFrom:
                             secretKeyRef: { name: clx-ai, key: agent-internal-token, optional: true }
-                  resources: # u4-2 team-quota 를 나눠 쓴다. 다섯 개 합계 limits cpu 500m, memory 1280Mi
-                      requests: { cpu: 20m, memory: 96Mi }
-                      limits: { cpu: 100m, memory: 256Mi }
+                  resources: # u4-2 team-quota(limits cpu 4, memory 16Gi)를 나눠 쓴다. 다섯 개 합계 limits cpu 750m, memory 2560Mi
+                      requests: { cpu: 30m, memory: 192Mi }
+                      limits: { cpu: 150m, memory: 512Mi }
                   securityContext:
                       allowPrivilegeEscalation: false
                       readOnlyRootFilesystem: true
@@ -122,9 +122,9 @@ spec:
                       - name: AGENT_INTERNAL_TOKEN
                         valueFrom:
                             secretKeyRef: { name: clx-ai, key: agent-internal-token, optional: true }
-                  resources: # u4-2 team-quota 를 나눠 쓴다. 다섯 개 합계 limits cpu 500m, memory 1280Mi
-                      requests: { cpu: 20m, memory: 96Mi }
-                      limits: { cpu: 100m, memory: 256Mi }
+                  resources: # u4-2 team-quota(limits cpu 4, memory 16Gi)를 나눠 쓴다. 다섯 개 합계 limits cpu 750m, memory 2560Mi
+                      requests: { cpu: 30m, memory: 192Mi }
+                      limits: { cpu: 150m, memory: 512Mi }
                   securityContext:
                       allowPrivilegeEscalation: false
                       readOnlyRootFilesystem: true
@@ -166,9 +166,9 @@ spec:
                       - name: AGENT_INTERNAL_TOKEN
                         valueFrom:
                             secretKeyRef: { name: clx-ai, key: agent-internal-token, optional: true }
-                  resources: # u4-2 team-quota 를 나눠 쓴다. 다섯 개 합계 limits cpu 500m, memory 1280Mi
-                      requests: { cpu: 20m, memory: 96Mi }
-                      limits: { cpu: 100m, memory: 256Mi }
+                  resources: # u4-2 team-quota(limits cpu 4, memory 16Gi)를 나눠 쓴다. 다섯 개 합계 limits cpu 750m, memory 2560Mi
+                      requests: { cpu: 30m, memory: 192Mi }
+                      limits: { cpu: 150m, memory: 512Mi }
                   securityContext:
                       allowPrivilegeEscalation: false
                       readOnlyRootFilesystem: true
@@ -210,9 +210,9 @@ spec:
                       - name: AGENT_INTERNAL_TOKEN
                         valueFrom:
                             secretKeyRef: { name: clx-ai, key: agent-internal-token, optional: true }
-                  resources: # u4-2 team-quota 를 나눠 쓴다. 다섯 개 합계 limits cpu 500m, memory 1280Mi
-                      requests: { cpu: 20m, memory: 96Mi }
-                      limits: { cpu: 100m, memory: 256Mi }
+                  resources: # u4-2 team-quota(limits cpu 4, memory 16Gi)를 나눠 쓴다. 다섯 개 합계 limits cpu 750m, memory 2560Mi
+                      requests: { cpu: 30m, memory: 192Mi }
+                      limits: { cpu: 150m, memory: 512Mi }
                   securityContext:
                       allowPrivilegeEscalation: false
                       readOnlyRootFilesystem: true

@@ -27,14 +27,14 @@ spec:
                       - --appendonly
                       - "yes"
                       - --maxmemory
-                      - 384mb # limits.memory 보다 작게. AOF rewrite fork 여유분
+                      - 768mb # limits.memory(1Gi) 보다 작게. AOF rewrite fork 여유분
                       - --maxmemory-policy
                       - noeviction # Stream 키를 조용히 지우지 않는다. 발행 쪽에서 XADD MAXLEN 으로 자른다
                   ports:
                       - { name: redis, containerPort: 6379 }
-                  resources: # u4-2 team-quota(limits cpu 4, memory 8Gi)를 다른 서비스와 나눠 쓴다
-                      requests: { cpu: 50m, memory: 128Mi }
-                      limits: { cpu: 500m, memory: 512Mi }
+                  resources: # u4-2 team-quota(limits cpu 4, memory 16Gi)를 다른 서비스와 나눠 쓴다
+                      requests: { cpu: 50m, memory: 256Mi }
+                      limits: { cpu: 300m, memory: 1Gi }
                   securityContext:
                       allowPrivilegeEscalation: false
                       readOnlyRootFilesystem: true
