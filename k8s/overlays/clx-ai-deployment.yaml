@@ -7,6 +7,8 @@ metadata:
 spec:
     replicas: 1
     revisionHistoryLimit: 2 # 빌드마다 태그가 바뀌므로 작게 둔다
+    # team-quota limits.cpu 4 = 우리 상한 합계 3150m + 저장소 밖 단독 파드 rds-tunnel 500m/512Mi → 새 파드를 겹쳐 띄울 여유가 없어 Recreate (교체 중 잠깐 끊긴다)
+    strategy: { type: Recreate }
     selector:
         matchLabels: { app: clx-ai }
     template:
