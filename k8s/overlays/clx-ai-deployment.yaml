@@ -9,7 +9,11 @@ spec:
     revisionHistoryLimit: 2 # 빌드마다 태그가 바뀌므로 작게 둔다
     # team-quota limits.cpu 4: 평소 우리 상한 합계 3200m + 저장소 밖 단독 파드 rds-tunnel 50m/64Mi = 3250m. 새 파드가 Ready 된 뒤 옛 파드를 내린다.
     # 겹침 최악: overlays 단계 ai+frontend 동시 +600m = 3850m, plant-sim 단계 plant-calc +500m = 3750m (deploy.yml 은 두 단계를 차례로 apply)
-    strategy: { type: RollingUpdate, rollingUpdate: { maxSurge: 1, maxUnavailable: 0 } }
+    strategy:
+        {
+            type: RollingUpdate,
+            rollingUpdate: { maxSurge: 1, maxUnavailable: 0 },
+        }
     selector:
         matchLabels: { app: clx-ai }
     template:
@@ -30,19 +34,45 @@ spec:
                       # 알람 요약(LangChain + OpenAI). 키가 없어도 서버는 뜨고 /internal/v1/alarm-summaries 만 503 을 돌려준다
                       - name: OPENAI_API_KEY
                         valueFrom:
-                            secretKeyRef: { name: clx-ai, key: openai-api-key, optional: true }
+                            secretKeyRef:
+                                {
+                                    name: clx-ai,
+                                    key: openai-api-key,
+                                    optional: true,
+                                }
                       # /internal/v1/agent/* 의 X-Agent-Token 과 비교한다. 없으면 에이전트 API 만 AGENT_NOT_CONFIGURED 를 돌려준다
                       - name: AGENT_INTERNAL_TOKEN
                         valueFrom:
-                            secretKeyRef: { name: clx-ai, key: agent-internal-token, optional: true }
+                            secretKeyRef:
+                                {
+                                    name: clx-ai,
+                                    key: agent-internal-token,
+                                    optional: true,
+                                }
                       # 있으면 /internal/v1/guide/** 에 X-Service-Token 을 요구한다. backend 가 헤더를 보내기 전에는 Secret 에 넣지 않는다
                       - name: AI_SERVICE_TOKEN
                         valueFrom:
-                            secretKeyRef: { name: clx-ai, key: ai-service-token, optional: true }
-                      - { name: BACKEND_BASE_URL, value: "http://clx-backend:8080" } # 에이전트 Tool 이 읽는 backend
+                            secretKeyRef:
+                                {
+                                    name: clx-ai,
+                                    key: ai-service-token,
+                                    optional: true,
+                                }
+                      - {
+                            name: BACKEND_BASE_URL,
+                            value: "http://clx-backend:8080",
+                        } # 에이전트 Tool 이 읽는 backend
                       - { name: RAG_SOURCE, value: backend } # 관리자 지식 자료를 Backend 내부 API에서 읽는다
-                      - { name: AGENT_RESULT_DIRECTORY, value: /tmp/agent-results } # 루트 FS 가 읽기 전용이라 emptyDir 에 둔다. 파드 재시작 시 사라진다
+                      - {
+                            name: AGENT_RESULT_DIRECTORY,
+                            value: /tmp/agent-results,
+                        } # 루트 FS 가 읽기 전용이라 emptyDir 에 둔다. 파드 재시작 시 사라진다
                       - { name: ALARM_SUMMARY_MODEL, value: gpt-4o-mini }
+                      - {
+                            name: RAG_RERANK_MODEL,
+                            value: "BAAI/bge-reranker-v2-m3",
+                        }
+                      - { name: RAG_RERANK_N, value: "15" }
                   resources: # u4-2 team-quota(limits cpu 4, memory 16Gi)를 다른 서비스와 나눠 쓴다. 실측 idle 2m / 33Mi
                       requests: { cpu: 100m, memory: 512Mi }
                       limits: { cpu: 500m, memory: 2Gi }
