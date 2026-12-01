@@ -148,6 +148,9 @@ spec:
                       - name: REPORT_MAIL_FROM # 발신 주소 = SMTP 계정. 운영 주소를 저장소에 쓰지 않으려고 같은 Secret 키를 읽는다
                         valueFrom:
                             secretKeyRef: { name: clx-report-mail, key: username }
+                      - name: REPORT_MAIL_TO # 수신 주소
+                        valueFrom:
+                            secretKeyRef: { name: clx-report-mail, key: mailto }
                       - { name: REPORT_MAIL_FRONTEND_URL, value: "https://u4-2.skala-us.com" } # clx-web Ingress host(TLS). 백엔드가 끝 / 를 떼고 /reports/... 를 붙인다
                       - { name: REPORT_MAIL_MAX_RETRIES, value: "3" }
                       - { name: REPORT_MAIL_RETRY_SECONDS, value: "60" }
