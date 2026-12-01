@@ -70,7 +70,7 @@ spec:
                       - { name: ALARM_SUMMARY_MODEL, value: gpt-4o-mini }
                       - {
                             name: RAG_RERANK_MODEL,
-                            value: "BAAI/bge-reranker-v2-m3",
+                            value: "",
                         }
                       - { name: RAG_RERANK_N, value: "15" }
                   resources: # u4-2 team-quota(limits cpu 4, memory 16Gi)를 다른 서비스와 나눠 쓴다. 실측 idle 2m / 33Mi
