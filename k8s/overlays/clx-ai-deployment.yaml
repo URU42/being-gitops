@@ -73,6 +73,21 @@ spec:
                             value: "",
                         }
                       - { name: RAG_RERANK_N, value: "15" }
+                      # LangChain 호출 추적(LangSmith). 키는 Secret clx-ai 의 langsmith-api-key 이고, 없어도 파드는 뜬다
+                      # 채팅 본문·분석 자료가 외부(LangSmith)로 나가지 않게 HIDE 세 값을 함께 둔다
+                      - { name: LANGSMITH_TRACING, value: "true" }
+                      - name: LANGSMITH_API_KEY
+                        valueFrom:
+                            secretKeyRef:
+                                {
+                                    name: clx-ai,
+                                    key: langsmith-api-key,
+                                    optional: true,
+                                }
+                      - { name: LANGSMITH_PROJECT, value: sk-clx-diag-agent-dev }
+                      - { name: LANGSMITH_HIDE_INPUTS, value: "true" }
+                      - { name: LANGSMITH_HIDE_OUTPUTS, value: "true" }
+                      - { name: LANGSMITH_HIDE_METADATA, value: "true" }
                   resources: # u4-2 team-quota(limits cpu 4, memory 16Gi)를 다른 서비스와 나눠 쓴다. 실측 idle 2m / 33Mi
                       requests: { cpu: 100m, memory: 512Mi }
                       limits: { cpu: 500m, memory: 2Gi }
