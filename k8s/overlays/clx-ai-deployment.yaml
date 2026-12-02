@@ -73,6 +73,11 @@ spec:
                             value: "",
                         }
                       - { name: RAG_RERANK_N, value: "15" }
+                      # ADR 0027: 질문 낱말이 bm25 1위 사례에 적게 들어 있는 일상어 질문만 하이브리드 검색한다. 임베딩은 OPENAI_API_KEY 로 호출한다
+                      # gated 는 sk-clx-diag-agent ai 브랜치(a54edc6)에서 추가된 값이라 그 커밋이 들어간 clx-ai 이미지에서만 동작한다
+                      - { name: RAG_RETRIEVAL, value: gated }
+                      - { name: RAG_DENSE_TEXT, value: body }
+                      - { name: RAG_EMBED_MODEL, value: text-embedding-3-small }
                       # LangChain 호출 추적(LangSmith). 키는 Secret clx-ai 의 langsmith-api-key 이고, 없어도 파드는 뜬다
                       # 채팅 본문·분석 자료가 외부(LangSmith)로 나가지 않게 HIDE 세 값을 함께 둔다
                       - { name: LANGSMITH_TRACING, value: "true" }
