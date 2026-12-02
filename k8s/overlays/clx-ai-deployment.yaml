@@ -63,6 +63,8 @@ spec:
                             value: "http://clx-backend:8080",
                         } # 에이전트 Tool 이 읽는 backend
                       - { name: RAG_SOURCE, value: backend } # 관리자 지식 자료를 Backend 내부 API에서 읽는다
+                      # 벡터를 backend(pgvector) 내부 API 에 저장·검색한다. backend 의 벡터 API 가 켜지고 확인된 뒤에만 둔다. 꺼진 상태에서 켜면 벡터를 저장하지 못한다
+                      - { name: RAG_VECTOR_STORE, value: backend }
                       - {
                             name: AGENT_RESULT_DIRECTORY,
                             value: /tmp/agent-results,
