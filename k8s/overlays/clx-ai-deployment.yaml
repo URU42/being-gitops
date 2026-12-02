@@ -94,9 +94,9 @@ spec:
                                     optional: true,
                                 }
                       - { name: LANGSMITH_PROJECT, value: sk-clx-diag-agent-dev }
-                      - { name: LANGSMITH_HIDE_INPUTS, value: "true" }
-                      - { name: LANGSMITH_HIDE_OUTPUTS, value: "true" }
-                      - { name: LANGSMITH_HIDE_METADATA, value: "true" }
+                      - { name: LANGSMITH_HIDE_INPUTS, value: "false" }
+                      - { name: LANGSMITH_HIDE_OUTPUTS, value: "false" }
+                      - { name: LANGSMITH_HIDE_METADATA, value: "false" }
                   resources: # u4-2 team-quota(limits cpu 4, memory 16Gi)를 다른 서비스와 나눠 쓴다. 실측 idle 2m / 33Mi
                       requests: { cpu: 100m, memory: 512Mi }
                       limits: { cpu: 500m, memory: 2Gi }
