@@ -72,6 +72,16 @@ spec:
                                 }
                       - { name: SPRING_DATASOURCE_HIKARI_SCHEMA, value: clx } # 연결 search_path. native SQL 도 clx 를 쓴다
                       - { name: SPRING_FLYWAY_SCHEMAS, value: clx } # Flyway 이력·테이블을 clx 에 둔다
+                      # 지식 자료 벡터 저장·검색 내부 API(/internal/v1/knowledge/vectors)를 켠다. DB 에 vector 확장이 필요하다(스키마는 아래 KNOWLEDGE_VECTOR_EXTENSION_SCHEMA)
+                      # V15(knowledge_chunk_embeddings)는 migration-pgvector 에 따로 있어 경로를 함께 넣어야 테이블이 생긴다
+                      - { name: KNOWLEDGE_VECTOR_ENABLED, value: "true" }
+                      # 개발 DB(RDS)는 vector 확장이 public 스키마에 있고 우리 계정이 소유자가 아니라 옮길 수 없다. 테이블이 만들어진 뒤에는 값을 바꾸지 않는다
+                      # 이 값을 읽는 backend 수정(sk-clx-diag-agent fix/back/knowledge-vector-extension-schema)이 들어간 이미지에서만 동작한다
+                      - { name: KNOWLEDGE_VECTOR_EXTENSION_SCHEMA, value: public }
+                      - {
+                            name: SPRING_FLYWAY_LOCATIONS,
+                            value: "classpath:db/migration-postgresql,classpath:db/migration-pgvector",
+                        }
                       - {
                             name: SPRING_JPA_PROPERTIES_HIBERNATE_DEFAULT_SCHEMA,
                             value: clx,
