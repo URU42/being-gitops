@@ -92,7 +92,6 @@ spec:
                             value: clx,
                         }
                       - { name: H2_CONSOLE_ENABLED, value: "false" }
-                      - { name: AGENT_MAX_TOKENS, value: "1000000"}
                       - { name: MONITORING_ENABLED, value: "true" }
                       - { name: CURRENT_VALUES_ENABLED, value: "true" }
                       - { name: SENSOR_DATA_IMPORT_ENABLED, value: "false" }
