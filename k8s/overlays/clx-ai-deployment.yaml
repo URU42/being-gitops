@@ -9,7 +9,6 @@ spec:
     revisionHistoryLimit: 2 # 빌드마다 태그가 바뀌므로 작게 둔다
     # team-quota limits.cpu 4: 평소 우리 상한 합계 3200m + 저장소 밖 단독 파드 rds-tunnel 50m/64Mi = 3250m. 새 파드가 Ready 된 뒤 옛 파드를 내린다.
     # 겹침 최악: overlays 단계 ai+frontend 동시 +600m = 3850m, plant-sim 단계 plant-calc +500m = 3750m (deploy.yml 은 두 단계를 차례로 apply)
-    serviceAccountName: s3-access # S3 임시 자격증명
     strategy:
         {
             type: RollingUpdate,
