@@ -14,4 +14,4 @@ resources:
 images:
 - name: harbor.uru42.space/uru42/plant-simulator
   newName: harbor.uru42.space/uru42/plant-simulator
-  newTag: test-27-c4c21f9d
+  newTag: test-28-d6dfb3a5
