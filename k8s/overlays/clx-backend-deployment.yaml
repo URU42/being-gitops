@@ -15,6 +15,9 @@ spec:
             labels: { app: clx-backend }
         spec:
             automountServiceAccountToken: false
+            # S3 접근은 IRSA(ServiceAccount s3-access 의 IAM 역할)로 한다. AWS 키는 넣지 않는다. ServiceAccount 는 클러스터에 이미 있다(저장소 밖)
+            # IRSA 토큰은 EKS webhook 이 별도 projected volume 으로 넣으므로 위 automountServiceAccountToken: false 는 그대로 둔다
+            serviceAccountName: s3-access
             securityContext:
                 runAsNonRoot: true
                 runAsUser: 1000 # 이미지의 appuser
@@ -25,6 +28,8 @@ spec:
                   image: harbor.uru42.space/uru42/clx-backend:latest # 태그는 kustomization.yaml 의 images 로 바꾼다 (Jenkins)
                   ports:
                       - { name: http, containerPort: 8080 }
+                  envFrom: # S3_BUCKET, AWS_REGION. ConfigMap s3-config 는 클러스터에 이미 있다(저장소 밖). 아래 env 와 겹치는 키 없음
+                      - configMapRef: { name: s3-config }
                   env:
                       - name: AUTH_JWT_SECRET # 필수. 없으면 시작을 거절한다
                         valueFrom:
