@@ -82,6 +82,9 @@ spec:
                       - { name: RAG_EMBED_MODEL, value: text-embedding-3-small }
                       - { name: RAG_GATE_COVERAGE, value: "0.162" } # gated 게이트 기준값. 게이트 수정(83359d6)이 들어간 이미지의 코드 기본값과 같다
                       - { name: RAG_WARMUP, value: "true" } # 기동할 때 RAG 색인을 미리 만든다(첫 요청이 색인·임베딩 때문에 제한 시간을 넘지 않게). gated 는 자동 워밍업 대상이 아니다
+                      # 지식 자료 파일 가져오기(apps/ai/KNOWLEDGE_FILE_IMPORT.md). 추출은 OPENAI_API_KEY 로 호출한다
+                      - { name: KNOWLEDGE_FILE_INGESTION_ENABLED, value: "true" }
+                      - { name: KNOWLEDGE_EXTRACTION_MODEL, value: gpt-4o-mini }
                       # LangChain 호출 추적(LangSmith). 키는 Secret clx-ai 의 langsmith-api-key 이고, 없어도 파드는 뜬다
                       # 채팅 본문·분석 자료가 외부(LangSmith)로 나가지 않게 HIDE 세 값을 함께 둔다
                       - { name: LANGSMITH_TRACING, value: "true" }
