@@ -89,6 +89,7 @@ spec:
                       - { name: KNOWLEDGE_EXTRACTION_MODEL, value: gpt-6-luna }
                       # 요청 하나가 모델 호출에 쓸 수 있는 크기 한도(코드 기본값 24000, 프롬프트·입력 바이트 합으로 센다). 한국어 프롬프트는 바이트가 커서 복합 요청이 기본값을 넘는다
                       - { name: AGENT_MAX_TOKENS, value: "100000" }
+                      - { name: AE_ALARM_ONTOLOGY_ENABLED, value: "true" }
                       # LangChain 호출 추적(LangSmith). 키는 Secret clx-ai 의 langsmith-api-key 이고, 없어도 파드는 뜬다
                       # 채팅 본문·분석 자료가 외부(LangSmith)로 나가지 않게 HIDE 세 값을 함께 둔다
                       - { name: LANGSMITH_TRACING, value: "true" }
