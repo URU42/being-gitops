@@ -206,6 +206,7 @@ spec:
                   env:
                       # 알람 분석은 clx-ai 에 요청하고 OpenAI 호출은 clx-ai 가 한다. OpenAI 키는 AE 에 넣지 않는다
                       - { name: AE_ALARM_ANALYSIS_ENABLED, value: "true" }
+                      - { name: AE_ALARM_ONTOLOGY_ENABLED, value: "true" }
                       - { name: AI_BASE_URL, value: "http://clx-ai:8000" }
                       - name: AGENT_INTERNAL_TOKEN
                         valueFrom:
