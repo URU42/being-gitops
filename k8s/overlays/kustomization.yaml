@@ -27,10 +27,10 @@ configMapGenerator:
 images:
 - name: harbor.uru42.space/uru42/clx-ai
   newName: harbor.uru42.space/uru42/clx-ai
-  newTag: dev-249-c0f98b3f
+  newTag: dev-250-3860b717
 - name: harbor.uru42.space/uru42/clx-backend
   newName: harbor.uru42.space/uru42/clx-backend
-  newTag: dev-249-c0f98b3f
+  newTag: dev-250-3860b717
 - name: harbor.uru42.space/uru42/clx-frontend
   newName: harbor.uru42.space/uru42/clx-frontend
-  newTag: dev-249-c0f98b3f
+  newTag: dev-250-3860b717
